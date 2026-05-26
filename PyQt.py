@@ -36,12 +36,14 @@ class LoginWindow(QWidget):
         self.txt_pass.setEchoMode(QLineEdit.Password)
 
         # Buttons
+        self.btn_register = QPushButton('Đăng ký')
         self.btn_login = QPushButton('Đăng nhập')
         self.btn_forgot = QPushButton('Quên mật khẩu')
 
         # Events
         self.btn_login.clicked.connect(self.check_login)
         self.btn_forgot.clicked.connect(self.forgot_password)
+        self.btn_register.clicked.connect(self.register_account)
 
         # Add widgets
         hbox_user.addWidget(self.lbl_user)
@@ -51,6 +53,7 @@ class LoginWindow(QWidget):
         hbox_pass.addWidget(self.txt_pass)
 
         # Add buttons
+        hbox_btn.addWidget(self.btn_register)
         hbox_btn.addWidget(self.btn_forgot)
         hbox_btn.addStretch(1)
         hbox_btn.addWidget(self.btn_login)
@@ -78,6 +81,13 @@ class LoginWindow(QWidget):
                 'Lỗi',
                 'Sai tên đăng nhập hoặc mật khẩu!'
             )
+    # ===== Register =====
+    def register_account(self):
+        QMessageBox.information(
+            self,
+            'Đăng ký',
+            'Chức năng đăng ký tài khoản!'
+        )
 
     def forgot_password(self):
         QMessageBox.information(
